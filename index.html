@@ -86,7 +86,7 @@
     </section>
 
     <!-- SIGNATURE SCENTS -->
-    <section class="signature">
+    <section class="signature" id="signature">
         <div class="container">
             <div class="signature-text font-face">
                 <div class="section-tit text-center">
@@ -97,7 +97,9 @@
 
             <div class="scent-container d-flex">
 
-                <div class="scent-card d-flex">
+                <div class="scent-card">
+                    <div class="scent-card-inner">
+                        <div class="scent-card-face scent-card-front">
                     <div class="product d-flex">
                         <img src="assets/images/product-Silent Forest.png" alt="Silent Forest">
                     </div>
@@ -122,13 +124,30 @@
 
                     </div>
 
-                    <a href="#" class="scent-btn">
+                    <button class="scent-btn" type="button" data-scent-detail="forest" aria-expanded="false" aria-controls="scent-detail-forest">
                         자세히 보기
                         <span>→</span>
-                    </a>
+                    </button>
+                        </div>
+                        <div class="scent-card-face scent-card-back" id="scent-detail-forest" inert>
+                            <h3 class="scent-detail-title">SCENT SPECTRUM:</h3>
+                            <div class="scent-detail-metrics">
+                                <div class="scent-detail-metric"><span>발향력</span><div class="scent-meter" data-meter="diffusion" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>무게감</span><div class="scent-meter" data-meter="weight" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>잔향감</span><div class="scent-meter" data-meter="longevity" role="img"></div></div>
+                            </div>
+                            <div class="scent-detail-spaces">
+                                <h4>BEST SPACE:</h4>
+                                <ul data-scent-spaces></ul>
+                            </div>
+                            <button class="scent-btn scent-detail-back" type="button">향 정보 닫기 <span aria-hidden="true">↩</span></button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="scent-card d-flex">
+                <div class="scent-card">
+                    <div class="scent-card-inner">
+                        <div class="scent-card-face scent-card-front">
                     <div class="product d-flex">
                         <img src="assets/images/product-Warm Linen.png" alt="Warm Linen">
                     </div>
@@ -153,14 +172,30 @@
 
                     </div>
 
-                    <a href="#" class="scent-btn">
+                    <button class="scent-btn" type="button" data-scent-detail="linen" aria-expanded="false" aria-controls="scent-detail-linen">
                         자세히 보기
                         <span>→</span>
-                    </a>
-
+                    </button>
+                        </div>
+                        <div class="scent-card-face scent-card-back" id="scent-detail-linen" inert>
+                            <h3 class="scent-detail-title">SCENT SPECTRUM:</h3>
+                            <div class="scent-detail-metrics">
+                                <div class="scent-detail-metric"><span>발향력</span><div class="scent-meter" data-meter="diffusion" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>무게감</span><div class="scent-meter" data-meter="weight" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>잔향감</span><div class="scent-meter" data-meter="longevity" role="img"></div></div>
+                            </div>
+                            <div class="scent-detail-spaces">
+                                <h4>BEST SPACE:</h4>
+                                <ul data-scent-spaces></ul>
+                            </div>
+                            <button class="scent-btn scent-detail-back" type="button">향 정보 닫기 <span aria-hidden="true">↩</span></button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="scent-card d-flex">
+                <div class="scent-card">
+                    <div class="scent-card-inner">
+                        <div class="scent-card-face scent-card-front">
                     <div class="product d-flex">
                         <img src="assets/images/product-Sunset Terrace.png" alt="Sunset Terrace">
                     </div>
@@ -185,15 +220,97 @@
 
                     </div>
 
-                    <a href="#" class="scent-btn">
+                    <button class="scent-btn" type="button" data-scent-detail="terrace" aria-expanded="false" aria-controls="scent-detail-terrace">
                         자세히 보기
                         <span>→</span>
-                    </a>
-
+                    </button>
+                        </div>
+                        <div class="scent-card-face scent-card-back" id="scent-detail-terrace" inert>
+                            <h3 class="scent-detail-title">SCENT SPECTRUM:</h3>
+                            <div class="scent-detail-metrics">
+                                <div class="scent-detail-metric"><span>발향력</span><div class="scent-meter" data-meter="diffusion" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>무게감</span><div class="scent-meter" data-meter="weight" role="img"></div></div>
+                                <div class="scent-detail-metric"><span>잔향감</span><div class="scent-meter" data-meter="longevity" role="img"></div></div>
+                            </div>
+                            <div class="scent-detail-spaces">
+                                <h4>BEST SPACE:</h4>
+                                <ul data-scent-spaces></ul>
+                            </div>
+                            <button class="scent-btn scent-detail-back" type="button">향 정보 닫기 <span aria-hidden="true">↩</span></button>
+                        </div>
+                    </div>
                 </div>
 
             </div>
 
+        </div>
+    </section>
+
+    <!-- SCENT FINDER -->
+    <section class="scent-finder" aria-labelledby="scent-finder-title">
+        <div class="scent-finder-inner">
+            <div class="scent-finder-content">
+                <p class="scent-finder-eyebrow">SCENT CURATION</p>
+                <h2 id="scent-finder-title">나만의 공간 향기 찾기</h2>
+                <p class="scent-finder-intro">
+                    향기를 채우고 싶은 공간과 원하는 분위기를 선택해 보세요.<br>
+                    이룸의 시그니처 디퓨저 중 어울리는 향을 추천해 드립니다.
+                </p>
+
+                <fieldset class="scent-question">
+                    <legend>01. 어떤 공간에 두실 예정인가요?</legend>
+                    <div class="scent-options" data-option-group="space">
+                        <button class="scent-option" type="button" data-value="bedroom" aria-pressed="false">침실</button>
+                        <button class="scent-option" type="button" data-value="living" aria-pressed="false">거실</button>
+                        <button class="scent-option" type="button" data-value="study" aria-pressed="false">서재</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="scent-question">
+                    <legend>02. 어떤 분위기를 원하시나요?</legend>
+                    <div class="scent-options" data-option-group="mood">
+                        <button class="scent-option" type="button" data-value="calm" aria-pressed="false">차분한</button>
+                        <button class="scent-option" type="button" data-value="refreshing" aria-pressed="false">상쾌한</button>
+                        <button class="scent-option" type="button" data-value="cozy" aria-pressed="false">포근한</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="scent-question">
+                    <legend>03. 어떤 향 계열을 좋아하시나요?</legend>
+                    <div class="scent-options" data-option-group="family">
+                        <button class="scent-option" type="button" data-value="woody" aria-pressed="false">우디·그린</button>
+                        <button class="scent-option" type="button" data-value="soft" aria-pressed="false">클린·플로럴</button>
+                        <button class="scent-option" type="button" data-value="citrus" aria-pressed="false">시트러스·허브</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="scent-question">
+                    <legend>04. 언제 향을 즐기고 싶으신가요?</legend>
+                    <div class="scent-options" data-option-group="moment">
+                        <button class="scent-option" type="button" data-value="morning" aria-pressed="false">아침의 시작</button>
+                        <button class="scent-option" type="button" data-value="daytime" aria-pressed="false">집중이 필요한 낮</button>
+                        <button class="scent-option" type="button" data-value="evening" aria-pressed="false">저녁의 휴식</button>
+                    </div>
+                </fieldset>
+
+                <button class="scent-submit" type="button" disabled>나만의 향 추천받기</button>
+                <button class="scent-reset" type="button">선택 초기화</button>
+            </div>
+
+            <article class="scent-result" aria-label="추천 디퓨저" aria-live="polite" aria-atomic="true">
+                <p class="scent-result-prompt" data-result-prompt role="status">네 가지 질문에 답한 뒤<br>추천 버튼을 눌러 보세요.</p>
+                <div class="scent-result-content" data-result-content hidden>
+                    <span class="scent-result-badge">CURATED FOR YOU</span>
+                    <div class="scent-result-image">
+                        <img data-recommendation-image alt="">
+                    </div>
+                    <p class="scent-result-note" data-recommendation-notes></p>
+                    <h3 data-recommendation-name></h3>
+                    <p class="scent-result-context" data-recommendation-context></p>
+                    <p class="scent-result-description" data-recommendation-description></p>
+                    <a class="scent-result-link" href="#signature">시그니처 향 보러 가기 <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -363,7 +480,7 @@
 
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
-    <script src="assets/js/script.js"></script>
+    <script type="module" src="/assets/js/script.js"></script>
 
 </body>
 

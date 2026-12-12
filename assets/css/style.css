@@ -121,28 +121,20 @@
 } */
 
 
-/* slide 끝 */
-
-
 /* ABOUT SECTION */
 .about .container {
-    width: 100%;
+    width: min(100%, 1920px);
     display: flex;
-    /* 핵심 */
     align-items: center;
-    /* 세로 중앙 */
-
-    gap: 120px;
-
+    gap: clamp(48px, 6.25vw, 120px);
     box-sizing: border-box;
-
-    padding: 60px 160px;
+    margin: 0 auto;
+    padding: 60px clamp(40px, 8.333vw, 160px);
 }
 
 .about-text {
-    width: 512px;
-    height: 100%;
-
+    flex: 0 1 512px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -165,33 +157,36 @@
 .about-text-content {
     display: flex;
     flex-direction: column;
-
     gap: 60px;
 }
 
 .about-image {
+    flex: 1 1 0;
+    min-width: 0;
     overflow: hidden;
 }
 
 .about-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
     display: block;
+    width: 100%;
+    aspect-ratio: 1.15 / 1;
+    object-fit: cover;
 }
 
 
 
 /* SIGNATURE SECTION */
 .signature .container {
-    margin: 60px 160px 60px 160px;
+    width: min(1600px, calc(100% - 320px));
+    margin: 60px auto;
 }
 
 .scent-container {
-    justify-content: space-between;
-    align-items: center;
-
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 40px;
+    align-items: stretch;
 }
 
 .product {
@@ -201,13 +196,16 @@
 
 .scent-card {
     position: relative;
+    grid-column: span 4;
     width: 100%;
-    max-width: 400px;
+    max-width: none;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
     padding-bottom: 50px;
+    perspective: 1200px;
     cursor: pointer;
 }
 
@@ -242,6 +240,107 @@
 .scent-card:hover::before,
 .scent-card:hover::after {
     opacity: 1;
+}
+
+.scent-card-inner {
+    display: grid;
+    width: 100%;
+    min-height: 440px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+.scent-card.is-flipped .scent-card-inner {
+    transform: rotateY(180deg);
+}
+
+.scent-card-face {
+    display: flex;
+    grid-area: 1 / 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.scent-card-front .scent-notes {
+    width: 100%;
+}
+
+.scent-card-front {
+    justify-content: flex-start;
+}
+
+.scent-card-front .product {
+    width: 100%;
+}
+
+.scent-card-front .product img {
+    display: block;
+    width: 100%;
+    height: 194px;
+    object-fit: contain;
+}
+
+.scent-card-front .scent-title {
+    margin: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.scent-card-front .scent-notes {
+    gap: 4px;
+}
+
+.scent-card-front .note-row {
+    gap: 8px;
+}
+
+.scent-card-front .note-label {
+    display: flex;
+    width: 38px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    line-height: 1;
+}
+
+.scent-card-front .note-row p {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.scent-card-front .scent-btn {
+    width: 102px;
+    height: 22px;
+    margin-top: 26px;
+    padding: 0 11px;
+    font-size: 10px;
+}
+
+.scent-card-back {
+    justify-content: center;
+    padding: 32px;
+    border: 1px solid #ded7ca;
+    background: #fff;
+    transform: rotateY(180deg);
+    text-align: left;
+}
+
+.scent-card-back .scent-detail-title,
+.scent-card-back .scent-detail-spaces h4 {
+    width: 100%;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.scent-card-back .scent-detail-title {
+    margin-bottom: 24px;
 }
 
 .signature-text {
@@ -307,9 +406,339 @@
     color: #000;
     text-decoration: none;
     box-sizing: border-box;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.scent-btn:focus-visible {
+    outline: 3px solid #a68c61;
+    outline-offset: 3px;
+}
+
+.scent-detail-metrics {
+    display: grid;
+    width: 100%;
+    gap: 14px;
+}
+
+.scent-detail-metric {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.scent-detail-metric > span:first-child {
+    flex: 0 0 54px;
+}
+
+.scent-meter {
+    display: flex;
+    gap: 5px;
+}
+
+.scent-meter span {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #111;
+    box-sizing: border-box;
+}
+
+.scent-meter span.is-filled {
+    background: #111;
+}
+
+.scent-detail-spaces {
+    width: 100%;
+    margin-top: 42px;
+}
+
+.scent-detail-spaces ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.scent-detail-spaces li {
+    font-size: 13px;
+}
+
+.scent-detail-spaces li::before {
+    content: "[ ";
+}
+
+.scent-detail-spaces li::after {
+    content: " ]";
+}
+
+.scent-card-back .scent-detail-back {
+    margin-top: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scent-card-inner {
+        transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .scent-detail-spaces {
+        margin-top: 30px;
+    }
+
+    .scent-card-back {
+        padding: 24px 18px;
+    }
+
+    .scent-card-inner {
+        min-height: 420px;
+    }
 }
 
 
+
+/* SCENT FINDER */
+.scent-finder {
+    padding: 80px 0;
+    background: #f7f5f0;
+}
+
+.scent-finder-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 100px);
+    width: min(1600px, calc(100% - 320px));
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.scent-finder-content {
+    min-width: 0;
+}
+
+.scent-finder-eyebrow {
+    margin: 0 0 12px;
+    color: #596b5b;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+}
+
+.scent-finder-content h2 {
+    margin: 0 0 12px;
+    font-family: 'Cormorant Garamond', 'Pretendard', serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.scent-finder-intro {
+    margin: 0;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.scent-question {
+    min-width: 0;
+    margin: 36px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.scent-question legend {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.scent-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.scent-option {
+    min-height: 58px;
+    padding: 12px 10px;
+    border: 1px solid #ded7ca;
+    border-radius: 16px;
+    background: transparent;
+    color: #171717;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.scent-option:hover {
+    border-color: #596b5b;
+}
+
+.scent-option.is-selected {
+    border-color: #596b5b;
+    background: #596b5b;
+    color: #fff;
+}
+
+.scent-option:focus-visible,
+.scent-submit:focus-visible,
+.scent-reset:focus-visible,
+.scent-result-link:focus-visible {
+    outline: 3px solid #a68c61;
+    outline-offset: 3px;
+}
+
+.scent-reset {
+    margin-top: 24px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: #666;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.scent-submit {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.scent-submit:hover:not(:disabled) {
+    background: #596b5b;
+}
+
+.scent-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.scent-result {
+    display: flex;
+    min-height: 480px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    border: 1px solid #ded7ca;
+    border-radius: 20px;
+    background: #eeeae2;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.scent-result-prompt {
+    margin: 0;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.scent-result-content {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scent-result-content[hidden],
+.scent-result-prompt[hidden] {
+    display: none;
+}
+
+.scent-result-badge {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #dcded4;
+    color: #596b5b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.scent-result-image {
+    display: flex;
+    width: 100%;
+    height: 190px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 6px;
+}
+
+.scent-result-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.scent-result-note {
+    margin: 0 0 8px;
+    color: #596b5b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.scent-result h3 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', 'Pretendard', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.scent-result-context {
+    margin: 12px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.scent-result-description {
+    max-width: 360px;
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.scent-result-link {
+    display: flex;
+    width: 100%;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.scent-result-link:hover {
+    background: #596b5b;
+}
 
 /* DIFFERENCE SECTION */
 
@@ -331,7 +760,7 @@
     width: 100%;
     max-width: 1600px;
     margin: 0 auto;
-    padding: 0 32px;
+    padding: 0 clamp(32px, 5vw, 80px);
     box-sizing: border-box;
 }
 
@@ -344,8 +773,8 @@
 
 /* 카드 전체 영역 */
 .philosophy-card {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: flex-start;
     gap: 32px;
 }
@@ -391,14 +820,15 @@
 
 
 /* FAQ SECTION */
-.faq {
+.FAQ {
     width: 100%;
-    /* padding: 80px 20px 100px; */
+    padding: 60px 0;
     background-color: #fff;
 }
 
-.faq .container {
-    width: 1600px;
+.FAQ .container {
+    width: min(1600px, calc(100% - 320px));
+    margin: 0 auto;
 }
 
 /* .faq_inner {
@@ -424,9 +854,9 @@
 /* FAQ 목록 */
 .faq_list {
     width: 100%;
-    max-width: 1600px;
     margin: 0 auto;
-    padding: 60px 60px;
+    padding: 60px 0;
+    box-sizing: border-box;
 }
 
 /* 질문 아이템 */
@@ -482,6 +912,28 @@
 
 
 /* =========================
+   컬렉션 12컬럼 그리드 (1280px 이하)
+========================= */
+
+@media (max-width: 1280px) {
+    .scent-card-front .note-row {
+        gap: 8px;
+    }
+
+    .scent-card-front .note-label {
+        width: 54px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .scent-card-front .note-row p {
+        font-size: 14px;
+        white-space: normal;
+    }
+}
+
+
+/* =========================
    태블릿 (1024px 이하)
 ========================= */
 
@@ -497,6 +949,29 @@
 
     .hero-text-content h1 {
         font-size: 48px;
+    }
+
+    .signature .container {
+        margin: 48px 40px;
+    }
+
+    .scent-card {
+        grid-column: span 6;
+    }
+
+    .scent-finder {
+        padding: 64px 0;
+    }
+
+    .scent-finder-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+        gap: 32px;
+        width: calc(100% - 80px);
+    }
+
+    .scent-result {
+        min-height: 440px;
+        padding: 28px;
     }
 
 }
@@ -539,6 +1014,29 @@
         line-height: 1.6;
     }
 
+    .signature .container {
+        margin: 40px 24px;
+    }
+
+    .scent-container {
+        column-gap: 20px;
+        row-gap: 32px;
+    }
+
+    .scent-finder {
+        padding: 48px 0;
+    }
+
+    .scent-finder-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        width: calc(100% - 48px);
+    }
+
+    .scent-result {
+        min-height: 420px;
+    }
+
 }
 
 
@@ -565,6 +1063,63 @@
         font-size: 14px;
     }
 
+    .signature .container {
+        margin: 36px 20px;
+    }
+
+    .scent-card {
+        grid-column: 1 / -1;
+    }
+
+    .scent-container {
+        row-gap: 24px;
+    }
+
+    .scent-finder {
+        padding: 36px 0;
+    }
+
+    .scent-finder-inner {
+        gap: 28px;
+        width: calc(100% - 40px);
+    }
+
+    .scent-finder-intro {
+        font-size: 14px;
+    }
+
+    .scent-finder-intro br {
+        display: none;
+    }
+
+    .scent-question {
+        margin-top: 28px;
+    }
+
+    .scent-question legend {
+        font-size: 14px;
+    }
+
+    .scent-options {
+        gap: 8px;
+    }
+
+    .scent-option {
+        min-height: 52px;
+        padding: 10px 6px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .scent-result {
+        min-height: 400px;
+        padding: 24px 18px;
+    }
+
+    .scent-result-image {
+        height: 160px;
+    }
+
 }
 
 
@@ -581,3 +1136,458 @@
         font-size: 42px;
     }
 } */
+
+
+/* Responsive layouts: 1920px desktop base, then 1280px, 1024px and 768px */
+@media (min-width: 1921px) {
+    .header .nav {
+        width: min(1760px, calc(100% - 80px));
+        margin: 0 auto;
+    }
+
+    .hero .container {
+        width: min(1600px, calc(100% - 80px));
+    }
+}
+
+@media (max-width: 1280px) {
+    .about .container {
+        gap: 48px;
+        padding: 56px 64px;
+    }
+
+    .about-text {
+        flex-basis: 42%;
+    }
+
+    .about-text .section-tit {
+        margin-bottom: 56px;
+    }
+
+    .about-text-content {
+        gap: 32px;
+    }
+
+    .about-text-content .font-size-28 {
+        font-size: 24px;
+    }
+
+    .signature .container,
+    .FAQ .container,
+    .scent-finder-inner {
+        width: calc(100% - 128px);
+    }
+
+    .philosophy .container {
+        padding: 0 64px;
+    }
+
+    .card-text {
+        margin: 24px 20px 40px;
+    }
+
+    .card-text h3 {
+        font-size: 24px;
+    }
+
+    .card-text p:first-of-type {
+        margin-bottom: 32px;
+        font-size: 18px;
+    }
+
+    .card-text p:last-of-type {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 1024px) {
+    .header {
+        padding: 0 24px;
+    }
+
+    .nav {
+        padding: 20px 8px;
+    }
+
+    .navi {
+        gap: 20px;
+        font-size: 16px;
+    }
+
+    .about .container {
+        gap: 36px;
+        padding: 48px 40px;
+    }
+
+    .about-text .section-tit {
+        margin-bottom: 40px;
+    }
+
+    .about-text-content {
+        gap: 24px;
+    }
+
+    .about-text-content .font-size-28 {
+        font-size: 20px;
+        line-height: 1.55;
+    }
+
+    .about-text-content br {
+        display: none;
+    }
+
+    .signature .container,
+    .FAQ .container {
+        width: calc(100% - 80px);
+        margin-top: 48px;
+        margin-bottom: 48px;
+    }
+
+    .scent-card {
+        grid-column: span 6;
+    }
+
+    .scent-card-back {
+        padding: 28px;
+    }
+
+    .scent-finder-inner {
+        width: calc(100% - 80px);
+    }
+
+    .philosophy .container {
+        padding: 0 40px;
+    }
+
+    .philosophy-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .card-text {
+        margin: 20px 16px 32px;
+    }
+
+    .faq_list {
+        padding: 40px 0;
+    }
+
+    .faq_question {
+        line-height: 1.5;
+    }
+
+    .faq_answer {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: auto;
+        padding: 0 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 16px 0;
+    }
+
+    .navi {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: clamp(16px, 5vw, 32px);
+        padding-top: 12px;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 680px;
+        height: 100svh;
+    }
+
+    .hero .container {
+        width: calc(100% - 48px);
+        padding: 132px 0 48px;
+    }
+
+    .hero-text-content {
+        max-width: min(100%, 520px);
+    }
+
+    .hero-text-content h1 {
+        font-size: clamp(36px, 7vw, 48px);
+    }
+
+    .about .container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+        padding: 48px 24px;
+    }
+
+    .about-text {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .about-text .section-tit {
+        margin-bottom: 32px;
+    }
+
+    .about-text-content {
+        gap: 20px;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .about-image img {
+        aspect-ratio: 1.4 / 1;
+    }
+
+    .signature .container,
+    .FAQ .container {
+        width: calc(100% - 48px);
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .section-tit {
+        gap: 8px;
+        padding-top: 40px;
+    }
+
+    .section-tit .title {
+        font-size: 28px;
+    }
+
+    .section-tit .subtitle {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .signature-text {
+        padding-bottom: 32px;
+    }
+
+    .scent-container {
+        column-gap: 20px;
+        row-gap: 32px;
+    }
+
+    .scent-card-front .note-row p {
+        font-size: 13px;
+    }
+
+    .scent-card-front .note-label {
+        width: 48px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .scent-finder {
+        padding: 48px 0;
+    }
+
+    .scent-finder-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        width: calc(100% - 48px);
+    }
+
+    .scent-result {
+        min-height: 400px;
+    }
+
+    .philosophy {
+        padding: 40px 0;
+    }
+
+    .philosophy .container {
+        padding: 0 24px;
+    }
+
+    .philosophy-text-content {
+        padding: 24px 0 40px;
+        font-size: 22px;
+        line-height: 1.6;
+    }
+
+    .philosophy-card {
+        gap: 20px;
+    }
+
+    .card-text h3 {
+        font-size: 20px;
+    }
+
+    .card-text p:first-of-type {
+        margin-bottom: 24px;
+        font-size: 16px;
+    }
+
+    .card-text p:last-of-type {
+        font-size: 14px;
+    }
+
+    .FAQ {
+        padding: 40px 0;
+    }
+
+    .faq_list {
+        padding: 32px 0;
+    }
+
+    .faq_question {
+        gap: 16px;
+        padding: 12px 0;
+        font-size: 18px;
+    }
+
+    .faq_answer {
+        padding: 16px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 0 16px;
+    }
+
+    .navi {
+        gap: 14px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .hero .container {
+        width: calc(100% - 40px);
+        padding-top: 120px;
+    }
+
+    .hero-text-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-text-content > p:last-child {
+        font-size: 14px;
+    }
+
+    .about .container {
+        gap: 24px;
+        padding: 36px 20px;
+    }
+
+    .about-text-content .font-size-28 {
+        font-size: 18px;
+    }
+
+    .signature .container,
+    .FAQ .container {
+        width: calc(100% - 40px);
+        margin-top: 36px;
+        margin-bottom: 36px;
+    }
+
+    .section-tit .title {
+        font-size: 24px;
+    }
+
+    .section-tit .subtitle {
+        font-size: 17px;
+    }
+
+    .scent-card {
+        grid-column: 1 / -1;
+    }
+
+    .scent-card-inner {
+        min-height: 420px;
+    }
+
+    .scent-finder {
+        padding: 36px 0;
+    }
+
+    .scent-finder-inner {
+        width: calc(100% - 40px);
+        gap: 28px;
+    }
+
+    .scent-finder-intro {
+        font-size: 14px;
+    }
+
+    .scent-finder-intro br {
+        display: none;
+    }
+
+    .scent-question {
+        margin-top: 28px;
+    }
+
+    .scent-question legend {
+        font-size: 14px;
+    }
+
+    .scent-options {
+        gap: 8px;
+    }
+
+    .scent-option {
+        min-height: 52px;
+        padding: 10px 6px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .scent-result {
+        min-height: 400px;
+        padding: 24px 18px;
+    }
+
+    .scent-result-image {
+        height: 160px;
+    }
+
+    .philosophy .container {
+        padding: 0 20px;
+    }
+
+    .philosophy-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card-text {
+        margin: 18px 12px 28px;
+    }
+
+    .philosophy-text-content {
+        font-size: 18px;
+    }
+
+    .faq_list {
+        padding: 24px 0;
+    }
+
+    .faq_question {
+        gap: 12px;
+        font-size: 16px;
+    }
+
+    .faq_answer {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+}
