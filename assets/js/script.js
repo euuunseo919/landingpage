@@ -245,5 +245,21 @@
           detailButton.setAttribute('aria-expanded', 'false');
           detailButton.focus();
         });
+
+      });
+
+      document.querySelectorAll('[data-story-scent]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const scentKey = button.dataset.storyScent;
+          const collectionButton = document.querySelector(`[data-scent-detail="${scentKey}"]`);
+          const collectionSection = document.querySelector('#signature');
+
+          if (!collectionButton || !collectionSection) {
+            return;
+          }
+
+          collectionButton.click();
+          collectionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
     
